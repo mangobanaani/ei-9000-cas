@@ -1,0 +1,51 @@
+.dpad {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #4a4a4e 0%, #2a2a2e 100%);
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+}
+
+.center {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #3a3a3e;
+  position: absolute;
+  z-index: 2;
+}
+
+.btn {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color: #ccc;
+  font-size: 14px;
+  z-index: 3;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  transition: background 0.1s;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.up { top: 4px; left: 50%; transform: translateX(-50%); }
+.down { bottom: 4px; left: 50%; transform: translateX(-50%); }
+.left { left: 4px; top: 50%; transform: translateY(-50%); }
+.right { right: 4px; top: 50%; transform: translateY(-50%); }

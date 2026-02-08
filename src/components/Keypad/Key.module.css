@@ -1,0 +1,92 @@
+.keyWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  user-select: none;
+}
+
+.labels {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  height: 12px;
+  font-size: 8px;
+  font-family: var(--font-mono);
+  line-height: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.secondLabel {
+  color: var(--second-label);
+  font-weight: bold;
+}
+
+.alphaLabel {
+  color: var(--alpha-label);
+  font-weight: bold;
+}
+
+.key {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 32px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s;
+  text-align: center;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.key:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark {
+  background: linear-gradient(180deg, #555 0%, #3a3a3e 100%);
+  color: #fff;
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.white {
+  background: linear-gradient(180deg, #f8f8f8 0%, #e0e0e0 100%);
+  color: #222;
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.blue {
+  background: linear-gradient(180deg, #3080c0 0%, #1a5590 100%);
+  color: #fff;
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.yellow {
+  background: linear-gradient(180deg, #e0b820 0%, #c09000 100%);
+  color: #fff;
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.green {
+  background: linear-gradient(180deg, #50b850 0%, #308030 100%);
+  color: #fff;
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.black {
+  background: linear-gradient(180deg, #333 0%, #1a1a1e 100%);
+  color: #fff;
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.wide {
+  width: 100px;
+}

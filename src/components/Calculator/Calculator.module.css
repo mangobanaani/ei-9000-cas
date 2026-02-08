@@ -1,0 +1,16 @@
+.wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.menuLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 320px;
+  height: 210px;
+  z-index: 30;
+}
