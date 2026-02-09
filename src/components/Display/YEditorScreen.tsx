@@ -109,6 +109,7 @@ export function YEditorScreen() {
     } else {
       dispatchCalc({ type: 'SET_INPUT', input: graphState.parametricFunctions[0]?.xExpression || '' });
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (plotMode === 'function') {

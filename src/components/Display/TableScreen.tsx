@@ -54,12 +54,14 @@ export function TableScreen() {
   const { tblStart, tblStep } = graphState.table;
 
   const activeFunctions = graphState.functions.filter(f => f.expression && f.enabled);
+  const expressionKeys = activeFunctions.map(f => f.expression).join(',');
   const compiledFns = useMemo(
     () => activeFunctions.map(f => ({
       id: f.id,
       fn: expressionEngine.compileFn(f.expression),
     })),
-    [activeFunctions.map(f => f.expression).join(',')]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [expressionKeys]
   );
 
   const rows = useMemo(() => {

@@ -98,7 +98,7 @@ export function useKeyHandler() {
     } catch (e) {
       dispatchCalc({ type: 'EVALUATE', result: (e as Error).message, isError: true });
     }
-  }, [calcState.inputBuffer, calcState.mode, calcState.angleMode, calcState.yEditorIndex, yEditorSlotCount, dispatchCalc, dispatchGraph, expressionEngine, casEngine, addCASEntry, saveYEditorSlot, loadYEditorSlot]);
+  }, [calcState.inputBuffer, calcState.mode, calcState.angleMode, calcState.yEditorIndex, yEditorSlotCount, dispatchCalc, expressionEngine, casEngine, addCASEntry, saveYEditorSlot, loadYEditorSlot]);
 
   const handleCommand = useCallback((command: string) => {
     switch (command) {
@@ -208,7 +208,7 @@ export function useKeyHandler() {
         }
         break;
     }
-  }, [calcState, graphState, dispatchCalc, dispatchGraph, handleEvaluate, expressionEngine]);
+  }, [calcState, graphState, dispatchCalc, dispatchGraph, handleEvaluate, expressionEngine, saveYEditorSlot, loadYEditorSlot, yEditorSlotCount]);
 
   const handleAction = useCallback((action: KeyAction) => {
     switch (action.type) {

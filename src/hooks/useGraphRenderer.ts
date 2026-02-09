@@ -3,7 +3,9 @@ import { useRef, useCallback, useEffect } from 'react';
 export function useGraphRenderer(renderFn: () => void) {
   const animFrameRef = useRef<number>(0);
   const renderFnRef = useRef(renderFn);
-  renderFnRef.current = renderFn;
+  useEffect(() => {
+    renderFnRef.current = renderFn;
+  });
 
   const scheduleRender = useCallback(() => {
     if (animFrameRef.current) {

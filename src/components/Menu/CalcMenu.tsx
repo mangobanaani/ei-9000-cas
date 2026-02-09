@@ -12,9 +12,9 @@ const CALC_ITEMS = [
 ];
 
 export function CalcMenu() {
-  const { calcState, dispatchCalc, dispatchGraph, graphState, expressionEngine } = useCalcContext();
+  const { calcState, dispatchCalc, dispatchGraph } = useCalcContext();
 
-  const handleSelect = (action: string) => {
+  const handleSelect = () => {
     // Switch to graph mode and initiate trace for the selected calc operation
     dispatchCalc({ type: 'CLOSE_MENU' });
     dispatchCalc({ type: 'SET_MODE', mode: 'graph' });

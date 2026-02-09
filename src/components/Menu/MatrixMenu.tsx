@@ -6,11 +6,6 @@ const MATRIX_NAMES = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
 export function MatrixMenu() {
   const { calcState, dispatchCalc } = useCalcContext();
 
-  const handleEdit = (name: string) => {
-    dispatchCalc({ type: 'CLOSE_MENU' });
-    dispatchCalc({ type: 'SET_MODE', mode: 'matrix' });
-  };
-
   const handleInsert = (name: string) => {
     dispatchCalc({ type: 'INPUT_CHAR', char: `[${name}]` });
     dispatchCalc({ type: 'CLOSE_MENU' });

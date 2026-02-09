@@ -1,4 +1,4 @@
-import { createContext, useContext, useReducer, useRef, useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useReducer, useMemo, useState, type ReactNode } from 'react';
 import type { CalcState, CalcAction } from '@/types/calculator';
 import type { GraphState, GraphAction } from '@/types/graph';
 import type { CASHistoryEntry } from '@/types/cas';
@@ -8,7 +8,6 @@ import { ExpressionEngine } from '@/engine/ExpressionEngine';
 import { CASEngine } from '@/engine/CASEngine';
 import { GraphEngine } from '@/engine/GraphEngine';
 import { MatrixEngine } from '@/engine/MatrixEngine';
-import { useState } from 'react';
 
 interface CalcContextValue {
   calcState: CalcState;
@@ -30,10 +29,10 @@ export function CalcProvider({ children }: { children: ReactNode }) {
   const [graphState, dispatchGraph] = useReducer(graphReducer, initialGraphState);
   const [casHistory, setCasHistory] = useState<CASHistoryEntry[]>([]);
 
-  const expressionEngineRef = useRef(new ExpressionEngine());
-  const casEngineRef = useRef(new CASEngine());
-  const graphEngineRef = useRef(new GraphEngine(expressionEngineRef.current));
-  const matrixEngineRef = useRef(new MatrixEngine());
+  const [expressionEngine] = useState(() => new ExpressionEngine());
+  const [casEngine] = useState(() => new CASEngine());
+  const [graphEngine] = useState(() => new GraphEngine(expressionEngine));
+  const [matrixEngine] = useState(() => new MatrixEngine());
 
   const addCASEntry = (entry: CASHistoryEntry) => {
     setCasHistory(prev => [...prev, entry]);
@@ -47,17 +46,18 @@ export function CalcProvider({ children }: { children: ReactNode }) {
       dispatchCalc,
       dispatchGraph,
       addCASEntry,
-      expressionEngine: expressionEngineRef.current,
-      casEngine: casEngineRef.current,
-      graphEngine: graphEngineRef.current,
-      matrixEngine: matrixEngineRef.current,
+      expressionEngine,
+      casEngine,
+      graphEngine,
+      matrixEngine,
     }),
-    [calcState, graphState, casHistory]
+    [calcState, graphState, casHistory, expressionEngine, casEngine, graphEngine, matrixEngine]
   );
 
   return <CalcContext.Provider value={value}>{children}</CalcContext.Provider>;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useCalcContext() {
   const ctx = useContext(CalcContext);
   if (!ctx) throw new Error('useCalcContext must be used within CalcProvider');

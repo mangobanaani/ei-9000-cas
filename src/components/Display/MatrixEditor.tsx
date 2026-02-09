@@ -62,13 +62,6 @@ export function MatrixEditor() {
   const [selectedCell, setSelectedCell] = useState<[number, number]>([0, 0]);
   const matrix = calcState.matrices[matrixName] || [[0, 0], [0, 0]];
 
-  const updateCell = (row: number, col: number, value: number) => {
-    const newMatrix = matrix.map((r, ri) =>
-      r.map((c, ci) => (ri === row && ci === col ? value : c))
-    );
-    dispatchCalc({ type: 'SET_MATRIX', name: matrixName, data: newMatrix });
-  };
-
   const resizeMatrix = (rows: number, cols: number) => {
     const newMatrix: number[][] = [];
     for (let r = 0; r < rows; r++) {

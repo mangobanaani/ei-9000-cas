@@ -7,7 +7,7 @@ import { useKeyHandler } from '@/hooks/useKeyHandler';
 import styles from './Keypad.module.css';
 
 export function Keypad() {
-  const { calcState, dispatchCalc, dispatchGraph, expressionEngine, casEngine, addCASEntry, graphState } = useCalcContext();
+  const { calcState } = useCalcContext();
   const { handleAction } = useKeyHandler();
 
   const onAction = (action: KeyAction) => {
