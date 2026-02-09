@@ -69,7 +69,7 @@ describe('AxisRenderer', () => {
       expect(ctx.fillText).toHaveBeenCalled();
       const calls = (ctx.fillText as ReturnType<typeof vi.fn>).mock.calls;
       // Check that some integer labels appear
-      const labels = calls.map(([label]: [string]) => label);
+      const labels = calls.map(([label]: string[]) => label);
       expect(labels).toContain('1');
       expect(labels).toContain('-1');
     });
@@ -98,7 +98,7 @@ describe('AxisRenderer', () => {
       };
       renderAxes(ctx, w, 400, 300);
       const labels = (ctx.fillText as ReturnType<typeof vi.fn>).mock.calls.map(
-        ([l]: [string]) => l
+        ([l]: string[]) => l
       );
       expect(labels).toContain('π');
       expect(labels).toContain('-π');
@@ -113,7 +113,7 @@ describe('AxisRenderer', () => {
       };
       renderAxes(ctx, w, 400, 300);
       const labels = (ctx.fillText as ReturnType<typeof vi.fn>).mock.calls.map(
-        ([l]: [string]) => l
+        ([l]: string[]) => l
       );
       // π/2 scale is not detected as a pi multiple (piRatio = 0.5, not near integer)
       // so labels are rendered as decimals
@@ -126,7 +126,7 @@ describe('AxisRenderer', () => {
       const w = { ...defaultWindow, xMin: 0, xMax: 1, xScl: 0.2 };
       renderAxes(ctx, w, 400, 300);
       const labels = (ctx.fillText as ReturnType<typeof vi.fn>).mock.calls.map(
-        ([l]: [string]) => l
+        ([l]: string[]) => l
       );
       expect(labels.some((l: string) => l.includes('.'))).toBe(true);
     });
@@ -135,7 +135,7 @@ describe('AxisRenderer', () => {
       const ctx = mockCtx();
       renderAxes(ctx, defaultWindow, 400, 300);
       const labels = (ctx.fillText as ReturnType<typeof vi.fn>).mock.calls.map(
-        ([l]: [string]) => l
+        ([l]: string[]) => l
       );
       // '0' should NOT appear in labels since Math.abs(x) < 1e-10 is skipped
       expect(labels).not.toContain('0');

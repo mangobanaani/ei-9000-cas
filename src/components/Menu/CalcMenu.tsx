@@ -31,7 +31,7 @@ export function CalcMenu() {
           <div
             key={i}
             className={`${styles.item} ${calcState.menuIndex === i ? styles.selectedItem : ''}`}
-            onClick={() => handleSelect(item.action)}
+            onClick={() => handleSelect()}
           >
             <span className={styles.itemNumber}>{i + 1}:</span>
             <span className={styles.itemLabel}>{item.label}</span>
