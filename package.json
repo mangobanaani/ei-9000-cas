@@ -16,7 +16,7 @@
     "@types/katex": "^0.16.8",
     "algebrite": "^1.4.0",
     "katex": "^0.16.28",
-    "mathjs": "^15.1.0",
+    "mathjs": "^15.2.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
